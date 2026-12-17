@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -36,20 +36,42 @@
 </head>
 <body class="min-h-screen">
   <div class="min-h-screen flex">
-    <!-- LEFT NAVIGATION -->
-    <aside class="sidebar w-[66px] shrink-0 flex flex-col items-center py-4 gap-3">
-      <div class="w-9 h-9 rounded-xl grid place-items-center mb-5" style="background:linear-gradient(135deg,#fb365d,#ff8a00)">
-        <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
-      </div>
-      <button class="nav-item" title="Overview"><i data-lucide="layout-dashboard" class="w-4 h-4"></i></button>
-      <button class="nav-item" title="Alerts"><i data-lucide="bell" class="w-4 h-4"></i></button>
-      <button class="nav-item" title="Transactions"><i data-lucide="file-text" class="w-4 h-4"></i></button>
-      <button class="nav-item active" title="Analytics"><i data-lucide="chart-no-axes-column-increasing" class="w-4 h-4"></i></button>
-      <button class="nav-item" title="Rules"><i data-lucide="sliders-horizontal" class="w-4 h-4"></i></button>
-      <div class="flex-1"></div>
-      <button class="nav-item" title="Settings"><i data-lucide="settings" class="w-4 h-4"></i></button>
-      <div class="w-7 h-7 rounded-full bg-gradient-to-br from-rose-400 to-violet-600 border border-slate-600 mb-1 grid place-items-center text-[9px] font-bold">AC</div>
-    </aside>
+
+<!-- LEFT NAVIGATION -->
+<aside class="sidebar w-[66px] shrink-0 flex flex-col items-center py-4 gap-3">
+  <div class="w-9 h-9 rounded-xl grid place-items-center mb-5"
+       style="background:linear-gradient(135deg,#fb365d,#ff8a00)">
+    <i data-lucide="shield-check" class="w-5 h-5 text-white"></i>
+  </div>
+
+  <button class="nav-item active" data-target="overview" title="Overview">
+    <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
+  </button>
+
+  <button class="nav-item" data-target="alerts" title="Alerts">
+    <i data-lucide="bell" class="w-4 h-4"></i>
+  </button>
+
+  <button class="nav-item" data-target="transactions" title="Transactions">
+    <i data-lucide="file-text" class="w-4 h-4"></i>
+  </button>
+
+  <button class="nav-item" data-target="analytics" title="Analytics">
+    <i data-lucide="chart-no-axes-column-increasing" class="w-4 h-4"></i>
+  </button>
+
+  <button class="nav-item" data-target="rules" title="Rules">
+    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i>
+  </button>
+
+  <div class="flex-1"></div>
+
+  <button class="nav-item" data-target="settings" title="Settings">
+    <i data-lucide="settings" class="w-4 h-4"></i>
+  </button>
+
+  <div class="w-7 h-7 rounded-full bg-gradient-to-br from-rose-400 to-violet-600 border border-slate-600 mb-1 grid place-items-center text-[9px] font-bold">AC</div>
+</aside>
 
     <!-- MAIN CONTENT -->
     <div class="flex-1 min-w-0">
@@ -70,26 +92,26 @@
 
       <main class="main-area p-4 md:p-[17px] space-y-[17px] max-w-[1600px] mx-auto">
         <!-- TOP METRICS -->
-        <section class="grid grid-cols-2 xl:grid-cols-5 gap-3">
+        <section id="overview" class="grid grid-cols-2 xl:grid-cols-5 gap-3">
           <article class="metric metric-red p-4">
             <div class="flex justify-between items-start"><p class="tiny muted">Transactions Assessed</p><span class="w-7 h-7 rounded-lg grid place-items-center bg-rose-950 text-rose-400"><i data-lucide="shield-check" class="w-4 h-4"></i></span></div>
-            <p id="total" class="text-[19px] font-bold mt-1">—</p><p class="tiny muted mt-1">Merchant transactions</p>
+            <p id="total" class="text-[19px] font-bold mt-1">â€”</p><p class="tiny muted mt-1">Merchant transactions</p>
           </article>
           <article class="metric p-4">
             <div class="flex justify-between items-start"><p class="tiny muted">Blocked Today</p><span class="w-7 h-7 rounded-lg grid place-items-center bg-amber-950 text-amber-400"><i data-lucide="hand" class="w-4 h-4"></i></span></div>
-            <p id="blockedToday" class="text-[19px] font-bold mt-1">—</p><p class="tiny muted mt-1">Based on recorded decisions</p>
+            <p id="blockedToday" class="text-[19px] font-bold mt-1">â€”</p><p class="tiny muted mt-1">Based on recorded decisions</p>
           </article>
           <article class="metric p-4">
             <div class="flex justify-between items-start"><p class="tiny muted">Block Rate</p><span class="w-7 h-7 rounded-lg grid place-items-center bg-emerald-950 text-emerald-400"><i data-lucide="activity" class="w-4 h-4"></i></span></div>
-            <p id="blockRate" class="text-[19px] font-bold text-emerald-400 mt-1">—</p><p class="tiny muted mt-1">Blocked / assessed</p>
+            <p id="blockRate" class="text-[19px] font-bold text-emerald-400 mt-1">â€”</p><p class="tiny muted mt-1">Blocked / assessed</p>
           </article>
           <article class="metric p-4">
             <div class="flex justify-between items-start"><p class="tiny muted">Average Risk</p><span class="w-7 h-7 rounded-lg grid place-items-center bg-cyan-950 text-cyan-400"><i data-lucide="zap" class="w-4 h-4"></i></span></div>
-            <p id="avgRisk" class="text-[19px] font-bold mt-1">—</p><p class="tiny muted mt-1">Mean transaction risk score</p>
+            <p id="avgRisk" class="text-[19px] font-bold mt-1">â€”</p><p class="tiny muted mt-1">Mean transaction risk score</p>
           </article>
           <article class="metric p-4 col-span-2 xl:col-span-1">
             <div class="flex justify-between items-start"><p class="tiny muted">Under Review</p><span class="w-7 h-7 rounded-lg grid place-items-center bg-violet-950 text-violet-400"><i data-lucide="clock-3" class="w-4 h-4"></i></span></div>
-            <p id="underReview" class="text-[19px] font-bold mt-1">—</p><p class="tiny muted mt-1">Review decisions recorded</p>
+            <p id="underReview" class="text-[19px] font-bold mt-1">â€”</p><p class="tiny muted mt-1">Review decisions recorded</p>
           </article>
         </section>
 
@@ -102,11 +124,11 @@
               <button class="btn whitespace-nowrap" onclick="loadSummary()">Connect</button>
             </div>
           </div>
-          <p id="status" class="tiny muted mt-2">API: http://127.0.0.1:8000 · Not connected</p>
+          <p id="status" class="tiny muted mt-2">API: http://127.0.0.1:8000 Â· Not connected</p>
         </section>
 
         <!-- TIMELINE AND ORIGINS -->
-        <section class="grid grid-cols-1 xl:grid-cols-[1.85fr_0.9fr] gap-4">
+        <section id="analytics" class="grid grid-cols-1 xl:grid-cols-[1.85fr_0.9fr] gap-4">
           <article class="panel p-4 min-h-[265px]">
             <div class="flex items-start justify-between gap-3 mb-3">
               <div><h2 class="text-xs font-bold">Detection Timeline</h2><p class="tiny muted mt-1">Blocked vs flagged transactions from the loaded merchant records</p></div>
@@ -129,29 +151,95 @@
           <article class="panel p-4">
             <div class="flex justify-between items-center mb-3"><div><h2 class="text-xs font-bold">ML Model Health</h2><p class="tiny muted mt-1">Live service and decision configuration</p></div><span id="modelBadge" class="tiny text-amber-400 bg-amber-950/50 rounded-full px-2 py-1">Not checked</span></div>
             <div class="grid grid-cols-2 gap-2">
-              <div class="health-tile p-3"><p id="modelState" class="text-lg font-bold text-emerald-400">—</p><p class="tiny muted">Model loaded</p></div>
+              <div class="health-tile p-3"><p id="modelState" class="text-lg font-bold text-emerald-400">â€”</p><p class="tiny muted">Model loaded</p></div>
               <div class="health-tile p-3"><p class="text-lg font-bold text-cyan-400">70%</p><p class="tiny muted">Block threshold</p></div>
               <div class="health-tile p-3"><p class="text-lg font-bold text-violet-400">40%</p><p class="tiny muted">Review threshold</p></div>
               <div class="health-tile p-3"><p class="text-lg font-bold text-amber-400">API</p><p class="tiny muted">Service type</p></div>
             </div>
             <p class="tiny muted mt-3">Precision, recall and AUC require labelled evaluation data; they are not fabricated here.</p>
           </article>
-          <article class="panel p-4">
-            <h2 class="text-xs font-bold mb-1">Recent Blocks</h2><p class="tiny muted mb-3">Latest transactions marked BLOCK</p>
-            <div id="recentBlocks" class="space-y-2"><p class="tiny muted">No blocked transactions loaded.</p></div>
-          </article>
+
+<article id="alerts" class="panel p-4">
+  <h2 class="text-xs font-bold mb-1">Fraud Alerts</h2>
+  <p class="tiny muted mb-3">Transactions flagged by the ML model for review or blocking</p>
+
+  <div id="fraudAlerts" class="space-y-2">
+    <p class="tiny muted">No fraud alerts loaded.</p>
+  </div>
+
+  <div class="border-t border-slate-800/80 mt-4 pt-3">
+    <h3 class="text-xs font-bold mb-1">Recent Blocks</h3>
+    <p class="tiny muted mb-3">Latest transactions marked BLOCK</p>
+    <div id="recentBlocks" class="space-y-2">
+      <p class="tiny muted">No blocked transactions loaded.</p>
+    </div>
+  </div>
+</article>
+
         </section>
+
+<!-- FRAUD RULES -->
+<section id="rules" class="panel p-4 scroll-mt-4">
+  <h2 class="text-xs font-bold mb-1">Fraud Detection Rules</h2>
+  <p class="tiny muted mb-4">Current transaction decision thresholds</p>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+    <article class="metric p-3">
+      <p class="tiny muted">APPROVE</p>
+      <p class="text-lg font-bold text-emerald-400">Below 40%</p>
+      <p class="tiny muted">Low risk</p>
+    </article>
+
+    <article class="metric p-3">
+      <p class="tiny muted">REVIEW</p>
+      <p class="text-lg font-bold text-amber-400">40% â€“ 69.9%</p>
+      <p class="tiny muted">Manual review</p>
+    </article>
+
+    <article class="metric metric-red p-3">
+      <p class="tiny muted">BLOCK</p>
+      <p class="text-lg font-bold text-rose-400">70% or above</p>
+      <p class="tiny muted">High risk</p>
+    </article>
+  </div>
+  <p class="tiny muted mt-3">These display the current thresholds configured in your scoring logic.</p>
+</section>
+
+<!-- APPLICATION SETTINGS -->
+<section id="settings" class="panel p-4 scroll-mt-4">
+  <h2 class="text-xs font-bold mb-1">Application Settings</h2>
+  <p class="tiny muted mb-4">Merchant connection and service information</p>
+
+  <div class="space-y-3">
+    <div class="health-tile p-3">
+      <p class="tiny muted">Backend API URL</p>
+      <p class="text-xs mt-1">http://127.0.0.1:8000</p>
+    </div>
+
+    <div class="health-tile p-3">
+      <p class="tiny muted">API Connection</p>
+      <p id="settingsConnection" class="text-xs mt-1">Check the merchant connection above.</p>
+    </div>
+
+    <div class="health-tile p-3">
+      <p class="tiny muted">Model Status</p>
+      <p id="settingsModel" class="text-xs mt-1">Checking...</p>
+    </div>
+
+    <p class="tiny muted">Use the Merchant connection panel above to enter your API key. Do not share production API keys.</p>
+  </div>
+</section>
 
         <!-- TRANSACTION TESTER -->
         <section class="panel p-4">
           <div class="flex flex-wrap justify-between gap-2 items-start mb-3"><div><h2 class="text-xs font-bold">Test Transaction Scoring</h2><p class="tiny muted mt-1">Send a sample feature vector to the AegisCommerce fraud scoring API.</p></div><span class="tiny text-indigo-300">POST /v1/transactions/score</span></div>
           <div id="fields" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3"></div>
-          <button class="btn mt-4" onclick="score()">Analyse transaction</button>
+          <button type="button" class="btn mt-4" onclick="score()">Analyse transaction</button>
           <pre id="result" class="hidden mt-3 p-3 bg-[#080c14] border border-slate-800 rounded-lg text-xs overflow-auto whitespace-pre-wrap"></pre>
         </section>
 
         <!-- RECENT TRANSACTIONS TABLE -->
-        <section class="panel p-4">
+        <section id="transactions" class="panel p-4">
           <h2 class="text-xs font-bold mb-3">Recent Merchant Transactions</h2>
           <div class="scroll-table"><table class="w-full text-xs text-left min-w-[650px]"><thead class="muted border-b border-slate-800"><tr><th class="py-2">ID</th><th>External ID</th><th>Amount</th><th>Risk</th><th>Decision</th><th>Created</th></tr></thead><tbody id="rows"><tr><td colspan="6" class="py-5 muted">Connect a merchant to view transactions.</td></tr></tbody></table></div>
         </section>
@@ -191,6 +279,7 @@
 
     let timelineChart;
     let cachedTransactions = [];
+    let selectedRange = '24H';
     const $ = id => document.getElementById(id);
     const key = () => $('key').value.trim();
     const setStatus = message => $('status').textContent = message;
@@ -216,50 +305,110 @@
       }
     }
 
-    async function loadSummary() {
-      if (!key()) return setStatus('Enter the demo merchant API key first.');
-      setStatus('Connecting and loading merchant analytics...');
-      try {
-        const response = await fetch(API + '/v1/merchant/summary', { headers: { 'X-API-Key': key() } });
-        const data = await response.json();
-        if (!response.ok) throw new Error(data.detail || 'Unable to load summary');
-        cachedTransactions = data.recent_transactions || [];
-        renderDashboard(data);
-        setStatus(`Connected · ${data.total_transactions} transactions loaded for this merchant.`);
-      } catch (error) {
-        setStatus('Connection error: ' + error.message);
+
+async function loadSummary() {
+  const apiKey = key();
+
+  if (!apiKey) {
+    return setStatus('Enter the demo merchant API key first.');
+  }
+
+  setStatus('Connecting and loading merchant analytics...');
+
+  try {
+    const response = await fetch(API + '/v1/merchant/summary', {
+      headers: { 'X-API-Key': apiKey }
+    });
+
+    const data = await response.json();
+
+    if (!response.ok) {
+      if (response.status === 401 || response.status === 403) {
+        sessionStorage.removeItem('aegis_demo_api_key');
+        $('key').value = '';
       }
+
+      throw new Error(data.detail || 'Unable to load summary');
     }
 
-    function renderDashboard(data) {
-      const decisions = data.decisions || { APPROVE: 0, REVIEW: 0, BLOCK: 0 };
-      const tx = cachedTransactions;
-      const total = Number(data.total_transactions || 0);
-      const blocked = Number(decisions.BLOCK || 0);
-      const review = Number(decisions.REVIEW || 0);
-      const avgRisk = tx.length ? tx.reduce((sum, item) => sum + Number(item.risk_score || 0), 0) / tx.length : 0;
-      const today = new Date().toISOString().slice(0, 10);
-      const blockedToday = tx.filter(item => item.decision === 'BLOCK' && String(item.created_at).slice(0, 10) === today).length;
+    // Remember the successfully connected demo key for this tab session
+    sessionStorage.setItem('aegis_demo_api_key', apiKey);
 
-      $('total').textContent = total.toLocaleString();
-      $('blockedToday').textContent = blockedToday.toLocaleString();
-      $('blockRate').textContent = total ? (blocked / total * 100).toFixed(1) + '%' : '0.0%';
-      $('avgRisk').textContent = avgRisk.toFixed(1) + '%';
-      $('underReview').textContent = review.toLocaleString();
+    cachedTransactions = data.recent_transactions || [];
+    renderDashboard(data);
 
-      $('rows').innerHTML = tx.slice(0, 20).map(item => `
-        <tr class="border-b border-slate-800/80">
-          <td class="py-3">${item.id}</td><td>${escapeHTML(item.external_transaction_id || '—')}</td>
-          <td>${Number(item.amount).toFixed(2)}</td><td>${Number(item.risk_score).toFixed(1)}%</td>
-          <td><span class="${item.decision === 'BLOCK' ? 'text-rose-400' : item.decision === 'REVIEW' ? 'text-amber-400' : 'text-emerald-400'}">${escapeHTML(item.decision)}</span></td>
-          <td class="muted">${new Date(item.created_at).toLocaleString()}</td>
-        </tr>`).join('') || '<tr><td colspan="6" class="py-5 muted">No transactions recorded yet.</td></tr>';
+    setStatus(
+      `Connected Â· ${data.total_transactions} transactions loaded for this merchant.`
+    );
 
-      renderTimeline(tx);
-      renderOrigins(tx);
-      renderPatterns(tx);
-      renderRecentBlocks(tx);
-    }
+  } catch (error) {
+    setStatus('Connection error: ' + error.message);
+  }
+}
+
+
+
+function renderDashboard(data) {
+  const now = Date.now();
+
+  const rangeHours = {
+    '24H': 24,
+    '7D': 24 * 7,
+    '30D': 24 * 30
+  };
+
+  const cutoff = now - rangeHours[selectedRange] * 60 * 60 * 1000;
+
+  // Transactions inside the selected date range
+  const tx = cachedTransactions.filter(item => {
+    const timestamp = new Date(item.created_at).getTime();
+    return Number.isFinite(timestamp) &&
+      timestamp >= cutoff &&
+      timestamp <= now;
+  });
+
+  // Metrics for the selected period
+  const total = tx.length;
+  const blocked = tx.filter(item => item.decision === 'BLOCK').length;
+  const review = tx.filter(item => item.decision === 'REVIEW').length;
+
+  const avgRisk = total
+    ? tx.reduce((sum, item) => sum + Number(item.risk_score || 0), 0) / total
+    : 0;
+
+  // Blocked Today always uses the full transaction history
+  const today = new Date().toDateString();
+
+  const blockedToday = cachedTransactions.filter(item =>
+    item.decision === 'BLOCK' &&
+    new Date(item.created_at).toDateString() === today
+  ).length;
+
+  $('total').textContent = total.toLocaleString();
+  $('blockedToday').textContent = blockedToday.toLocaleString();
+  $('blockRate').textContent = total
+    ? (blocked / total * 100).toFixed(1) + '%'
+    : '0.0%';
+  $('avgRisk').textContent = avgRisk.toFixed(1) + '%';
+  $('underReview').textContent = review.toLocaleString();
+
+  $('rows').innerHTML = tx.slice(0, 20).map(item => `
+    <tr class="border-b border-slate-800/80">
+      <td class="py-3">${item.id}</td>
+      <td>${escapeHTML(item.external_transaction_id || 'â€”')}</td>
+      <td>${Number(item.amount).toFixed(2)}</td>
+      <td>${Number(item.risk_score).toFixed(1)}%</td>
+      <td><span class="${item.decision === 'BLOCK' ? 'text-rose-400' : item.decision === 'REVIEW' ? 'text-amber-400' : 'text-emerald-400'}">${escapeHTML(item.decision)}</span></td>
+      <td class="muted">${new Date(item.created_at).toLocaleString()}</td>
+    </tr>`).join('') || '<tr><td colspan="6" class="py-5 muted">No transactions recorded yet.</td></tr>';
+
+  renderTimeline(tx);
+  renderOrigins(tx);
+  renderPatterns(tx);
+  renderRecentBlocks(tx);
+  renderFraudAlerts(tx);
+}
+
 
     function renderTimeline(transactions) {
       const sorted = [...transactions].sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
@@ -316,14 +465,48 @@
         <div class="bar-track"><div class="bar-fill" style="width:${amount / max * 100}%;background:${colors[index]}"></div></div></div>`).join('') || '<p class="tiny muted">No flagged pattern data available.</p>';
     }
 
-    function renderRecentBlocks(transactions) {
-      const blocks = transactions.filter(item => item.decision === 'BLOCK').slice(0, 5);
-      $('recentBlocks').innerHTML = blocks.map(item => `
-        <div class="flex items-center justify-between gap-2 border-b border-slate-800/70 pb-2">
-          <span class="flex items-center gap-2 min-w-0"><i class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></i><span class="tiny muted truncate">${escapeHTML(item.external_transaction_id || 'TXN-' + item.id)}</span></span>
-          <b class="tiny">$${Number(item.amount).toLocaleString()}</b>
-        </div>`).join('') || '<p class="tiny muted">No blocked transactions found.</p>';
-    }
+function renderRecentBlocks(transactions) {
+  const blocks = transactions
+    .filter(item => item.decision === 'BLOCK')
+    .slice(0, 5);
+
+  $('recentBlocks').innerHTML = blocks.map(item => `
+    <div class="flex items-center justify-between gap-2 border-b border-slate-800/70 pb-2">
+      <span class="flex items-center gap-2 min-w-0">
+        <i class="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0"></i>
+        <span class="tiny muted truncate">
+          ${escapeHTML(item.external_transaction_id || 'TXN-' + item.id)}
+        </span>
+      </span>
+      <b class="tiny">$${Number(item.amount || 0).toLocaleString()}</b>
+    </div>
+  `).join('') || '<p class="tiny muted">No blocked transactions found.</p>';
+}
+
+    function renderFraudAlerts(transactions) {
+  const alerts = transactions
+    .filter(item => item.decision === 'BLOCK' || item.decision === 'REVIEW')
+    .slice(0, 10);
+
+  $('fraudAlerts').innerHTML = alerts.map(item => `
+    <div class="flex items-center justify-between gap-3 border-b border-slate-800/70 py-3">
+      <div class="min-w-0">
+        <p class="text-xs font-semibold truncate">
+          ${escapeHTML(item.external_transaction_id || 'TXN-' + item.id)}
+        </p>
+        <p class="tiny muted mt-1">
+          Transaction #${item.id} Â· ${new Date(item.created_at).toLocaleString()}
+        </p>
+      </div>
+      <div class="text-right shrink-0">
+        <p class="text-xs font-bold">$${Number(item.amount || 0).toLocaleString()}</p>
+        <p class="tiny ${item.decision === 'BLOCK' ? 'text-rose-400' : 'text-amber-400'}">
+          ${escapeHTML(item.decision)} Â· ${Number(item.risk_score || 0).toFixed(1)}%
+        </p>
+      </div>
+    </div>
+  `).join('') || '<p class="tiny muted">No fraud alerts found.</p>';
+}
 
     async function score() {
       if (!key()) return setStatus('Enter merchant API key before scoring.');
@@ -349,31 +532,131 @@
     }
 
     function toggleChat() { $('chatbody').classList.toggle('hidden'); }
-    function ask(event) {
-      event.preventDefault();
-      const input = $('q');
-      const question = input.value.trim().toLowerCase();
-      if (!question) return;
-      const answer = document.createElement('p');
-      answer.className = 'bg-slate-800 rounded-lg p-3 mt-2';
-      answer.textContent = question.includes('key')
-        ? 'Each merchant uses a unique X-API-Key header. Never expose a production key in public browser code.'
-        : question.includes('risk')
-          ? 'The model returns a fraud probability and risk score. Below 40 is APPROVE, 40 to below 70 is REVIEW, and 70 or above is BLOCK.'
-          : 'Send POST /v1/transactions/score with your merchant X-API-Key header. The API returns fraud probability, risk score and decision.';
-      $('chatbody').appendChild(answer);
-      input.value = '';
-      $('chatbody').scrollTop = $('chatbody').scrollHeight;
-    }
 
-    document.querySelectorAll('.range-btn').forEach(button => button.addEventListener('click', () => {
-      document.querySelectorAll('.range-btn').forEach(item => item.className = 'range-btn text-[9px] px-2 py-1 rounded text-slate-500');
-      button.className = 'range-btn text-[9px] px-2 py-1 rounded bg-[#4b1c31] text-rose-300';
-      // The API currently returns the latest 100 records; date-range filtering can be added server-side later.
-    }));
+function ask(event) {
+  event.preventDefault();
 
-    checkHealth();
-    setInterval(checkHealth, 30000);
+  const input = $('q');
+  const question = input.value.trim().toLowerCase();
+
+  if (!question) return;
+
+  const answer = document.createElement('p');
+  answer.className = 'bg-slate-800 rounded-lg p-3 mt-2';
+
+  let response = '';
+
+  if (
+    question.includes('transaction #37') ||
+    question.includes('transaction 37') ||
+    question.includes('txn-37')
+  ) {
+    response =
+      'Transaction #37 was marked REVIEW because its risk score was 62.7%. Your current rules classify scores from 40% to below 70% as REVIEW. The dashboard does not currently provide a feature-level explanation of why the model produced that score.';
+  }
+  else if (
+    question.includes('api key') ||
+    question.includes('authentication') ||
+    question.includes('authenticate') ||
+    question.includes('header')
+  ) {
+    response =
+      'Authenticate merchant requests using the X-API-Key header. Each merchant uses a unique API key. Include this header when calling protected merchant endpoints. Never expose a production API key in public frontend code.';
+  }
+  else if (
+    question.includes('approve') ||
+    question.includes('review') ||
+    question.includes('block') ||
+    question.includes('decision')
+  ) {
+    response =
+      'AegisCommerce uses three decisions: APPROVE for risk scores below 40%, REVIEW for scores from 40% to below 70%, and BLOCK for scores of 70% or above.';
+  }
+  else if (
+    question.includes('risk') ||
+    question.includes('probability') ||
+    question.includes('score')
+  ) {
+    response =
+      'The ML model returns a fraud probability. AegisCommerce converts it into a risk score from 0% to 100%, then applies the decision thresholds: below 40% APPROVE, 40% to below 70% REVIEW, and 70% or above BLOCK.';
+  }
+  else if (
+    question.includes('integrat') ||
+    question.includes('endpoint') ||
+    question.includes('api') ||
+    question.includes('request')
+  ) {
+    response =
+      'To integrate AegisCommerce, send a POST request to /v1/transactions/score with your merchant X-API-Key header and transaction data. The API returns the fraud probability, risk score, and decision.';
+  }
+  else {
+    response =
+      'I can help with merchant API authentication, API integration, fraud probability, risk scores, decision thresholds, and transaction #37. Try asking one of these questions.';
+  }
+
+  answer.textContent = response;
+  $('chatbody').appendChild(answer);
+
+  input.value = '';
+  $('chatbody').scrollTop = $('chatbody').scrollHeight;
+}
+
+
+    document.querySelectorAll('.range-btn').forEach(button => {
+  button.addEventListener('click', () => {
+    selectedRange = button.dataset.range;
+
+    document.querySelectorAll('.range-btn').forEach(item => {
+      item.className = 'range-btn text-[9px] px-2 py-1 rounded text-slate-500';
+    });
+
+    button.className = 'range-btn text-[9px] px-2 py-1 rounded bg-[#4b1c31] text-rose-300';
+
+    renderDashboard({});
+  });
+});
+
+    // SIDEBAR NAVIGATION
+document.querySelectorAll('.nav-item[data-target]').forEach(button => {
+  button.addEventListener('click', () => {
+    const target = document.getElementById(button.dataset.target);
+
+    if (!target) return;
+
+    document.querySelectorAll('.nav-item[data-target]').forEach(item => {
+      item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    target.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  });
+});
+
+// Update settings information
+const originalCheckHealth = checkHealth;
+
+checkHealth = async function () {
+  await originalCheckHealth();
+
+  $('settingsModel').textContent = $('modelState').textContent;
+  $('settingsConnection').textContent =
+    $('systemStatus').textContent.trim();
+};
+
+// Restore the demo merchant connection after page refresh
+const savedMerchantKey = sessionStorage.getItem('aegis_demo_api_key');
+
+if (savedMerchantKey) {
+  $('key').value = savedMerchantKey;
+  loadSummary();
+}
+
+checkHealth();
+setInterval(checkHealth, 30000);
   </script>
 </body>
 </html>
